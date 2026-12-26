@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>第 049 号灵魂异常档案｜隐藏人格 × 前世奇幻职业侧写</title>
+<style>
+  :root {
+    --bg-void: #0D0C0A;
+    --bg-paper: #161411;
+    --bg-paper-2: #1E1B16;
+    --bg-parchment: #EDE4D3;
+    --ink-light: #EAE0CE;
+    --ink-muted: #9D917D;
+    --ink-dark: #1E1914;
+    --accent-wax: #9B2426;
+    --accent-wax-hi: #C13538;
+    --accent-brass: #C4A265;
+    --border-subtle: rgba(196, 162, 101, 0.24);
+    --border-strong: rgba(196, 162, 101, 0.52);
+    --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg-void);
+    color: var(--ink-light);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  /* Subtle darkroom vignette + editorial paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 18%, rgba(76, 56, 34, 0.22) 0%, rgba(13, 12, 10, 0.92) 68%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    z-index: 0;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 18px 18px 44px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Archival Header */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .brand-code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent-brass);
+  }
+  .sound-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-muted);
+    font-size: 12px;
+    padding: 5px 11px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .sound-btn.active {
+    border-color: var(--accent-brass);
+    color: var(--accent-brass);
+  }
+
+  /* Screen Transitions */
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; animation: fadeIn 0.38s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Dossier Frame */
+  .dossier-frame {
+    position: relative;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-strong);
+    padding: 26px 22px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+  }
+  .dossier-frame::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(196, 162, 101, 0.14);
+    pointer-events: none;
+  }
+
+  /* Wax Seal Badge */
+  .wax-seal {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #BD3436 0%, #8E1D1F 65%, #5C1113 100%);
+    border: 2px solid rgba(226, 186, 134, 0.42);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(45, 5, 6, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #F2DFC4;
+    font-family: var(--font-serif);
+    user-select: none;
+  }
+  .wax-seal .seal-num { font-size: 18px; font-weight: 700; line-height: 1.05; letter-spacing: 0.06em; }
+  .wax-seal .seal-sub { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.15em; opacity: 0.82; margin-top: 2px; }
+
+  /* Cover Hero */
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+  .file-stamp {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-brass);
+    letter-spacing: 0.12em;
+    line-height: 1.7;
+  }
+  .cover-title {
+    font-family: var(--font-serif);
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .cover-sub {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 22px;
+    line-height: 1.75;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .meta-item .k { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); letter-spacing: 0.08em; }
+  .meta-item .v { font-family: var(--font-serif); font-size: 14px; color: var(--ink-light); margin-top: 3px; }
+
+  .primary-btn {
+    width: 100%;
+    padding: 15px 18px;
+    background: var(--accent-wax);
+    color: #F6EBDC;
+    border: 1px solid rgba(226, 186, 134, 0.45);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.12s;
+  }
+  .primary-btn:active { transform: scale(0.985); background: var(--accent-wax-hi); }
+
+  .secondary-btn {
+    width: 100%;
+    padding: 13px 16px;
+    background: transparent;
+    color: var(--accent-brass);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-serif);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .secondary-btn:active { background: rgba(196, 162, 101, 0.08); }
+
+  .cover-foot {
+    margin-top: 16px;
+    font-size: 11px;
+    color: rgba(157, 145, 125, 0.72);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* Quiz Screen */
+  .progress-wrap {
+    margin-bottom: 18px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-brass);
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 3px;
+    background: rgba(196, 162, 101, 0.16);
+    width: 100%;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-wax), var(--accent-brass));
+    width: 5%;
+    transition: width 0.35s ease;
+  }
+  .stage-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 3px 8px;
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-brass);
+    margin-bottom: 14px;
+  }
+  .stage-badge.deep {
+    border-color: rgba(193, 53, 56, 0.55);
+    color: #E68A8C;
+    background: rgba(155, 36, 38, 0.14);
+  }
+  .q-text {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.62;
+    color: var(--ink-light);
+    margin-bottom: 22px;
+    min-height: 78px;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: var(--bg-paper-2);
+    border: 1px solid rgba(196, 162, 101, 0.22);
+    color: var(--ink-light);
+    padding: 14px 15px;
+    font-size: 14px;
+    line-height: 1.55;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: border-color 0.18s, background 0.18s;
+  }
+  .opt-btn .opt-k {
+    font-family: var(--font-mono);
+    color: var(--accent-brass);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.picked, .opt-btn:active {
+    border-color: var(--accent-wax-hi);
+    background: rgba(155, 36, 38, 0.2);
+  }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .back-link {
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Paywall / Stage 1 Intercept Screen */
+  .intercept-banner {
+    background: rgba(155, 36, 38, 0.16);
+    border-left: 3px solid var(--accent-wax-hi);
+    padding: 10px 13px;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #EAB6B6;
+    line-height: 1.6;
+  }
+  .redacted-bar {
+    display: inline-block;
+    background: #090807;
+    color: var(--accent-brass);
+    padding: 2px 10px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    border: 1px dashed rgba(196, 162, 101, 0.45);
+    font-size: 13px;
+  }
+  .stage1-summary {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #DCD2C0;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--border-subtle);
+    margin: 14px 0 18px;
+  }
+  .locked-block {
+    position: relative;
+    padding: 16px 14px;
+    border: 1px solid rgba(193, 53, 56, 0.35);
+    background: rgba(18, 15, 13, 0.9);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .locked-blur {
+    filter: blur(5.5px);
+    user-select: none;
+    pointer-events: none;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--ink-muted);
+  }
+  .locked-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 12, 10, 0.56);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    text-align: center;
+  }
+  .locked-overlay .l-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #F4E6D0;
+    margin-bottom: 4px;
+  }
+  .locked-overlay .l-sub {
+    font-size: 12px;
+    color: var(--accent-brass);
+  }
+  .code-box {
+    margin-top: 8px;
+  }
+  .code-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .code-input {
+    width: 100%;
+    padding: 13px 14px;
+    background: #0A0908;
+    border: 1px solid var(--border-strong);
+    color: #F2E6D2;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .code-input:focus { border-color: var(--accent-brass); }
+  .code-err {
+    color: #E26A6C;
+    font-size: 12px;
+    min-height: 18px;
+    margin-bottom: 8px;
+  }
+  .buy-tip {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+    line-height: 1.65;
+  }
+
+  /* Result Screen (Stage 2 Complete Archive) */
+  .result-sheet {
+    background: #151310;
+    border: 1px solid var(--border-strong);
+    padding: 24px 20px;
+    position: relative;
+  }
+  .res-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .res-no {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-brass);
+    letter-spacing: 0.1em;
+  }
+  .res-rarity {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(155, 36, 38, 0.25);
+    border: 1px solid rgba(193, 53, 56, 0.6);
+    color: #F2D8C8;
+    font-size: 11px;
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+  }
+  .res-prof {
+    font-family: var(--font-serif);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #F4EAD8;
+    margin: 16px 0 6px;
+  }
+  .res-codename {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--accent-brass);
+    margin-bottom: 18px;
+  }
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 22px;
+  }
+  .dim-item .dim-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+  .dim-item .dim-top strong {
+    font-family: var(--font-mono);
+    color: var(--accent-brass);
+  }
+  .dim-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+  }
+  .dim-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-wax), var(--accent-brass));
+  }
+  .sec-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-brass);
+    margin: 20px 0 9px;
+    letter-spacing: 0.04em;
+  }
+  .sec-p {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #DDD3C2;
+    margin-bottom: 10px;
+  }
+  .ae-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ae-list li {
+    background: rgba(255, 255, 255, 0.025);
+    border-left: 2px solid var(--accent-wax-hi);
+    padding: 10px 12px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    line-height: 1.75;
+    color: #DFD5C5;
+  }
+  .verdict-box {
+    margin: 22px 0;
+    padding: 16px 14px;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: #F4E7CE;
+    line-height: 1.6;
+  }
+  .bond-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 12px 0 18px;
+  }
+  .bond-card {
+    padding: 12px 14px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .bond-card.rival { border-color: rgba(193, 53, 56, 0.4); }
+  .bond-card .b-label { font-size: 11px; color: var(--accent-brass); letter-spacing: 0.06em; }
+  .bond-card.rival .b-label { color: #E08284; }
+  .bond-card .b-name { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: #F2E7D6; margin: 3px 0; }
+  .bond-card .b-desc { font-size: 12.5px; color: var(--ink-muted); }
+
+  .egg-box {
+    padding: 13px 14px;
+    background: rgba(155, 36, 38, 0.12);
+    border: 1px dashed rgba(196, 162, 101, 0.45);
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #EFE0C6;
+    margin-bottom: 18px;
+  }
+  .disclaimer {
+    font-size: 11px;
+    color: rgba(157, 145, 125, 0.65);
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  /* Poster Modal */
+  .modal-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(0, 0, 0, 0.88);
+    padding: 18px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-card {
+    max-width: 420px;
+    width: 100%;
+    background: #161411;
+    border: 1px solid var(--border-strong);
+    padding: 16px;
+    text-align: center;
+  }
+  .modal-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 12px;
+  }
+  .modal-tip {
+    font-size: 12.5px;
+    color: var(--accent-brass);
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand-code">ARCHIVE BUREAU // NO.049</div>
+    <button id="soundToggle" class="sound-btn active" type="button">暗房音效：开</button>
+  </header>
+
+  <!-- SCREEN 1: COVER -->
+  <section id="scr-cover" class="screen active">
+    <div class="dossier-frame">
+      <div class="cover-top">
+        <div class="file-stamp">
+          CLASSIFICATION: SHADOW-IV<br />
+          PROTOCOL: 20-STEP DEEP SCAN<br />
+          STATUS: READY FOR ENTRY
+        </div>
+        <div class="wax-seal">
+          <span class="seal-num">049</span>
+          <span class="seal-sub">SEALED</span>
+        </div>
+      </div>
+
+      <h1 class="cover-title">第 049 号<br />灵魂异常档案</h1>
+      <p class="cover-sub">
+        如果今生那些莫名其妙的疲惫、防备与疏离，其实是上辈子留下的「职业后遗症」？<br />
+        完成 20 道潜意识场景侧写，调取你的隐藏人格与前世奇幻职业档案。
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="k">PRE-SCREEN</div>
+          <div class="v">前 10 题免费初判</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">DEEP UNLOCK</div>
+          <div class="v">后 10 题潜意识解封</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">ARCHETYPES</div>
+          <div class="v">16 种奇幻复古职业</div>
+        </div>
+        <div class="meta-item">
+          <div class="k">DELIVERABLE</div>
+          <div class="v">专属高清收藏长图</div>
+        </div>
+      </div>
+
+      <button id="btnStart" class="primary-btn" type="button">启封档案 · 开始免费初测</button>
+      <p class="cover-foot">
+        建议佩戴耳机以开启暗房环境音效<br />
+        本测试基于心理投射与奇幻美学设定，仅供娱乐与自我探索
+      </p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="scr-quiz" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progLabel">QUESTION 01 / 20</span>
+        <span id="progPct">SYNC 5%</span>
+      </div>
+      <div class="progress-track"><div id="progFill" class="progress-fill"></div></div>
+    </div>
+
+    <div class="dossier-frame">
+      <div id="stageBadge" class="stage-badge">STAGE 01 · 免费表层侧写</div>
+      <div id="qText" class="q-text"></div>
+      <div id="optList" class="opt-list"></div>
+      <div class="quiz-nav">
+        <button id="btnPrev" class="back-link" type="button">返回上一题</button>
+        <span id="stageHint">凭第一直觉作答</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: STAGE 1 INTERCEPT / PAYWALL -->
+  <section id="scr-paywall" class="screen">
+    <div class="dossier-frame">
+      <div class="intercept-banner">
+        [ 权限拦截 ] 前 10 题表层扫描完成 · 当前同步率 48%<br />
+        档案编号 <span id="p1Code">#049-8K2</span> ｜ 初测暗面防备值 <span id="p1Def">86%</span>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;">已锁定高稀有度前世职业：</div>
+        <div class="redacted-bar" id="p1LockedProf">████████ · 全网稀有度前 1.8%</div>
+      </div>
+
+      <div id="p1Summary" class="stage1-summary"></div>
+
+      <div class="locked-block">
+        <div class="locked-blur">
+          ■ 完整前世奇幻职业与时代背景还原<br />
+          ■ 4 条精准到起鸡皮疙瘩的今生「职业后遗症」<br />
+          ■ 你的亲密关系暗门与一踩就冷的致命翻脸阈值<br />
+          ■ 唯一能看穿你的灵魂搭子 × 见面必互相试探的宿敌职业<br />
+          ■ 一键生成高清竖屏复古档案长图与专属尾注彩蛋
+        </div>
+        <div class="locked-overlay">
+          <div class="l-title">完整档案与后 10 道潜意识审讯题已加密</div>
+          <div class="l-sub" id="p1EchoHint">检测到你与特定旧物存在强宿命共鸣</div>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <label class="code-label" for="passcodeInput">输入档案解封密钥（小红书店铺下单后自动发送）：</label>
+        <input id="passcodeInput" class="code-input" type="text" placeholder="例如：049-XXXX-YY" autocomplete="off" />
+        <div id="codeErr" class="code-err"></div>
+        <button id="btnUnlock" class="primary-btn" type="button">破译密钥 · 进入后 10 题深度审讯</button>
+      </div>
+      <p class="buy-tip">
+        尚未获取密钥？返回小红书笔记左下角小商品拍下即可秒发专属密钥。<br />
+        （已解锁过的设备会自动保留权限，刷新不丢失）
+      </p>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: COMPLETE RESULT -->
+  <section id="scr-result" class="screen">
+    <div class="result-sheet">
+      <div class="res-head">
+        <div>
+          <div class="res-no" id="resNo">ARCHIVE #049-9C4</div>
+          <div class="res-rarity" id="resRarity">全网稀有度 前 1.8%</div>
+        </div>
+        <div class="wax-seal" style="width:58px;height:58px;">
+          <span class="seal-num" style="font-size:15px;">049</span>
+          <span class="seal-sub" style="font-size:7px;">VERIFIED</span>
+        </div>
+      </div>
+
+      <h2 class="res-prof" id="resProf"></h2>
+      <div class="res-codename" id="resCodename"></div>
+
+      <div class="dim-grid" id="dimGrid"></div>
+
+      <div class="sec-title">一、表层与暗面反差</div>
+      <p class="sec-p" id="resContrast"></p>
+
+      <div class="sec-title">二、前世带到今生的 4 个「职业后遗症」</div>
+      <ul class="ae-list" id="resAftereffects"></ul>
+
+      <div class="sec-title">三、亲密关系暗门与翻脸阈值</div>
+      <p class="sec-p" id="resIntimacy"></p>
+
+      <div class="sec-title">四、隐藏天赋 × 今生止损忠告</div>
+      <p class="sec-p" id="resTalent"></p>
+      <p class="sec-p" id="resAdvice"></p>
+
+      <div class="verdict-box" id="resVerdict"></div>
+
+      <div class="sec-title">六、跨世羁绊</div>
+      <div class="bond-grid" id="resBonds"></div>
+
+      <div class="sec-title">七、档案局尾注</div>
+      <div class="egg-box" id="resEgg"></div>
+
+      <button id="btnPoster" class="primary-btn" type="button">一键生成高清复古档案长图（可保存分享）</button>
+      <button id="btnRestart" class="secondary-btn" type="button">重新归档测一次</button>
+      <p class="disclaimer">本档案基于心理投射与奇幻美学趣味设定生成，仅供娱乐与自我探索参考。</p>
+    </div>
+  </section>
+</div>
+
+<!-- POSTER PREVIEW MODAL -->
+<div id="posterModal" class="modal-mask">
+  <div class="modal-card">
+    <div class="modal-tip">长按下方高清长图保存到相册，直接发小红书 / 朋友圈 👇</div>
+    <img id="posterImg" alt="第049号灵魂异常档案长图" />
+    <a id="posterDownload" class="primary-btn" style="display:block;text-decoration:none;margin-bottom:8px;" download="Archive049_灵魂异常档案.png">直接下载高清长图</a>
+    <button id="btnCloseModal" class="secondary-btn" type="button">关闭预览</button>
+  </div>
+</div>
+
+<canvas id="posterCanvas" width="1080" height="2020" style="display:none;"></canvas>
+
+<script>
+const QUESTIONS = [{"id": 1, "stage": 1, "q": "推开一扇本不该存在的旧门，门后没有怪物，只有一件你一眼认出来的物件，你会先盯住：", "opts": [{"k": "A", "t": "指针永远停在 3:17 的黄铜怀表", "w": [3, 1, 3, 1], "tag": "指针永远停在 3:17 的黄铜怀表"}, {"k": "B", "t": "沾着干涸墨迹、却一个字都没有的线装账本", "w": [2, 3, 1, 3], "tag": "沾着干涸墨迹的无字线装账本"}, {"k": "C", "t": "缺了一小角的银质药匙", "w": [1, 2, 3, 2], "tag": "缺了一小角的银质药匙"}, {"k": "D", "t": "烧了一半、印着陌生纹章的红色火漆信", "w": [1, 1, 2, 4], "tag": "烧了一半的陌生火漆残信"}]}, {"id": 2, "stage": 1, "q": "深夜独自坐电梯，按键区突然多出一个“-4F”并自己亮起，你的第一反应是：", "opts": [{"k": "A", "t": "默不作声退到角落，盯着门缝看外面是什么", "w": [2, 2, 1, 4]}, {"k": "B", "t": "狂按关门键，同时飞速复盘刚才是不是按错了", "w": [4, 1, 2, 1]}, {"k": "C", "t": "压下害怕，居然下意识摸出手机想拍下来", "w": [1, 2, 2, 4]}, {"k": "D", "t": "觉得极不对劲，在最近的一层立刻出去走楼梯", "w": [3, 2, 1, 2]}]}, {"id": 3, "stage": 1, "q": "走进一座从未去过的古老博物馆，你在哪个展柜前停留的时间最长？", "opts": [{"k": "A", "t": "一张没有五官、却泛着冷光的青铜面具", "w": [1, 4, 2, 2], "tag": "没有五官的冷光青铜面具"}, {"k": "B", "t": "一本缠着细铁链、标注“严禁翻阅”的残破孤本", "w": [2, 1, 3, 4], "tag": "缠着细铁链的禁书孤本"}, {"k": "C", "t": "一把做工极细、刃口微暗的旧式银质解剖刀", "w": [4, 2, 1, 3], "tag": "刃口微暗的旧式银质解剖刀"}, {"k": "D", "t": "一块从正中精准裂成两半的复古水晶透镜", "w": [1, 2, 4, 2], "tag": "精准裂成两半的复古水晶透镜"}]}, {"id": 4, "stage": 1, "q": "日常生活里，下面哪种瞬间最容易让你产生微妙的“生理性不适”？", "opts": [{"k": "A", "t": "排得严丝合缝的计划，被别人临时一句话随意打乱", "w": [4, 1, 2, 1]}, {"k": "B", "t": "明知对方在敷衍或撒谎，还得配合着把这场戏演完", "w": [2, 3, 1, 4]}, {"k": "C", "t": "关系明明还没到那步，对方却过度热情地套近乎", "w": [3, 3, 1, 2]}, {"k": "D", "t": "原本好好的氛围，突然被大家推到人群焦点中心", "w": [1, 3, 3, 1]}]}, {"id": 5, "stage": 1, "q": "假如梦境是前世残留的感官碎片，你最常在恍惚间有过哪种体感？", "opts": [{"k": "A", "t": "站在很高的地方俯瞰一切，心里却平静得没有一点恐高", "w": [3, 1, 1, 4]}, {"k": "B", "t": "急着寻找某件极其重要的东西，醒来却死活想不起是什么", "w": [1, 1, 4, 2]}, {"k": "C", "t": "身处昏暗密闭的房间，手里似乎习惯性攥着冰凉的器具", "w": [3, 2, 3, 1]}, {"k": "D", "t": "身在人群中间，却总觉得和周围隔着一层半透明的毛玻璃", "w": [1, 4, 3, 2]}]}, {"id": 6, "stage": 1, "q": "你其实一直有个不太好跟外人解释的“小执念”，最接近哪一条？", "opts": [{"k": "A", "t": "哪怕关系再近，心里也永远留着一条随时抽身的退路", "w": [4, 3, 1, 2]}, {"k": "B", "t": "极度看重秩序和分寸，讨厌任何失控与越界", "w": [4, 2, 2, 1]}, {"k": "C", "t": "经常从别人的一句停顿或眼神里，提前预感到“要出事了”", "w": [1, 2, 2, 4]}, {"k": "D", "t": "越是人多热闹越容易抽离，反而独处暗处才觉得真正安全", "w": [2, 3, 3, 2]}]}, {"id": 7, "stage": 1, "q": "在一个不太熟的聚会或酒局里，坐下不到十分钟，你通常已经在悄悄做哪件事？", "opts": [{"k": "A", "t": "不动声色地观察，判断谁才是全场真正的话事人", "w": [3, 2, 1, 4]}, {"k": "B", "t": "挑一个最不起眼、但能把全场动静尽收眼底的角落", "w": [3, 3, 2, 3]}, {"k": "C", "t": "挂上最得体稳妥的微笑，把该应付的寒暄高效走完", "w": [2, 4, 1, 2]}, {"k": "D", "t": "听着大家聊天，在心里悄悄给每个人的真实意图贴标签", "w": [2, 2, 2, 4]}]}, {"id": 8, "stage": 1, "q": "收到一封没有寄件人的复古信封，封口压着暗红火漆，你会怎么拆它？", "opts": [{"k": "A", "t": "找裁纸刀顺着边缘最整齐地划开，不破坏火漆印", "w": [4, 2, 3, 1]}, {"k": "B", "t": "先举起来对着灯光照一下，看看里面透出的字影", "w": [2, 2, 2, 4]}, {"k": "C", "t": "干脆利落撕开，但会顺手摸一下信封内壁有没有夹层", "w": [3, 1, 2, 4]}, {"k": "D", "t": "先放桌角晾一会儿，在脑子里排查是谁用这种方式找我", "w": [3, 3, 1, 3]}]}, {"id": 9, "stage": 1, "q": "把你关进一间绝对隔音、没有时钟的纯白房间 24 小时，你最受不了里面出现：", "opts": [{"k": "A", "t": "一面怎么擦都始终看不清自己五官的全身镜", "w": [1, 4, 3, 1]}, {"k": "B", "t": "一直在规律滴水、却死活找不到源头的回声", "w": [3, 1, 3, 2]}, {"k": "C", "t": "一张写着你名字、但字迹完全陌生的纸条", "w": [2, 2, 2, 4]}, {"k": "D", "t": "什么都没有，纯粹的静止与彻底失去掌控感", "w": [4, 2, 2, 1]}]}, {"id": 10, "stage": 1, "q": "凭第一直觉，选一句最像你平时憋在心里没说出口的潜台词：", "opts": [{"k": "A", "t": "“我懒得解释，能看懂的人自然会懂。”", "w": [2, 3, 3, 2]}, {"k": "B", "t": "“别靠我太近，但也别轻易离开我。”", "w": [1, 3, 4, 1]}, {"k": "C", "t": "“规则是给看不透局势的人定的。”", "w": [3, 1, 1, 4]}, {"k": "D", "t": "“别慌，我早就把最坏的结局演练过一遍了。”", "w": [4, 2, 1, 3]}]}, {"id": 11, "stage": 2, "q": "当一个人突然毫无保留地拼命对你好时，你心底最先闪过的真实念头其实是：", "opts": [{"k": "A", "t": "“他到底图我什么？这份好什么时候会被收回去？”", "w": [3, 2, 2, 4]}, {"k": "B", "t": "“压力有点大，我好像还不起这么重的情绪价值。”", "w": [2, 3, 3, 1]}, {"k": "C", "t": "表面温和接住，背地里反而悄悄拉高了一格戒备线", "w": [4, 4, 1, 2]}, {"k": "D", "t": "一边动容，一边忍不住在心里暗暗测试他的底线在哪", "w": [2, 2, 4, 3]}]}, {"id": 12, "stage": 2, "q": "如果你掌握一个能彻底改写某人命运的秘密，但说出口你也会失去眼下最安稳的生活，你会：", "opts": [{"k": "A", "t": "记下来封存，等最合适的节点再当作护身筹码", "w": [4, 2, 2, 4]}, {"k": "B", "t": "彻底烂在肚子里，有些真相本来就不该见光", "w": [2, 4, 3, 1]}, {"k": "C", "t": "用极其隐晦的方式点醒对方，能不能悟到看他造化", "w": [2, 3, 2, 3]}, {"k": "D", "t": "直接掀桌子，受不了明知有鬼还陪着大家一起演戏", "w": [3, 1, 3, 3]}]}, {"id": 13, "stage": 2, "q": "平时大家都觉得你脾气不错、挺好说话，但只要踩中哪一条，你会在心里瞬间给对方判“死刑”？", "opts": [{"k": "A", "t": "当面一套背后一套，把我的包容当傻子糊弄", "w": [3, 2, 2, 4]}, {"k": "B", "t": "毫无分寸感地窥探、评判或替我做决定", "w": [4, 3, 2, 2]}, {"k": "C", "t": "占尽便宜还理直气壮，把我的付出当成理所当然", "w": [3, 2, 3, 2]}, {"k": "D", "t": "在我难得示弱或需要兜底时，轻飘飘地敷衍退缩", "w": [1, 2, 4, 2]}]}, {"id": 14, "stage": 2, "q": "梦里有人递给你一把钥匙，说它能打开你上辈子没办完的那件事，你觉得它攥在手里是什么触感？", "opts": [{"k": "A", "t": "冰冷沉重的铸铁，指腹能摸到一层细微的铁锈", "w": [4, 1, 2, 3], "tag": "冰冷沉重的铁锈铸铁钥匙"}, {"k": "B", "t": "带着淡淡余温的旧玉，像刚刚被人攥在手心很久", "w": [1, 2, 4, 2], "tag": "带着淡淡余温的旧玉钥匙"}, {"k": "C", "t": "轻得反常的雕花银匙，齿痕精密得像某种机关", "w": [4, 3, 2, 3], "tag": "齿痕精密的雕花银匙"}, {"k": "D", "t": "根本不是金属，而是一根系着褪色红线的旧骨签", "w": [1, 2, 4, 3], "tag": "系着褪色红线的旧骨签"}]}, {"id": 15, "stage": 2, "q": "如果世上有一家“情绪典当行”，允许你当掉一种感受换取绝对的清醒与掌控力，你会交出：", "opts": [{"k": "A", "t": "偶尔控制不住、想毫无保留去信任一个人的冲动", "w": [4, 3, 2, 2], "tag": "“毫无保留去信任他人的冲动”"}, {"k": "B", "t": "明明自己也很累，却总是替别人着想的软心肠", "w": [2, 3, 4, 1], "tag": "“明明自己很累却总替别人着想的软心肠”"}, {"k": "C", "t": "深夜里怎么按都按不下去的过度敏感与反复内耗", "w": [3, 2, 3, 3], "tag": "“深夜按不下去的过度敏感与反复内耗”"}, {"k": "D", "t": "心底深处渴望被某个人彻底看穿并读懂的执念", "w": [2, 4, 4, 1], "tag": "“渴望被某个人彻底看穿的隐秘执念”"}]}, {"id": 16, "stage": 2, "q": "如果必须卷入一场注定有人付出代价的古老棋局，你本能地会站在哪个位置？", "opts": [{"k": "A", "t": "躲在幕后悄悄改写规则、从不露面的执棋人", "w": [4, 2, 1, 4]}, {"k": "B", "t": "手握关键情报、在各方势力之间游走的灰色中间人", "w": [2, 4, 1, 4]}, {"k": "C", "t": "守着最后一道防线、哪怕全员撤离也不肯退的守夜人", "w": [2, 1, 4, 2]}, {"k": "D", "t": "站在局外冷眼旁观、负责记录与收尾的裁决记录官", "w": [3, 3, 2, 3]}]}, {"id": 17, "stage": 2, "q": "你很少在人前彻底失控，但一旦真的被逼到濒临崩溃的边缘，你更像哪种状态？", "opts": [{"k": "A", "t": "诡异地冷静下来，开始面无表情地切割所有关系", "w": [4, 2, 2, 3]}, {"k": "B", "t": "彻底断联消失，钻进谁也找不到的壳里独自消化", "w": [2, 4, 4, 1]}, {"k": "C", "t": "突然变得极度尖锐，一句话精准戳穿对方最痛的软肋", "w": [3, 1, 2, 4]}, {"k": "D", "t": "白天照常冷静运转，只有在完全无人的角落才会瞬间泄气", "w": [2, 4, 3, 2]}]}, {"id": 18, "stage": 2, "q": "你有没有过某种说不清的“时代错位感”，觉得自己骨子里最像从哪类隐秘行当退下来的人？", "opts": [{"k": "A", "t": "常年和秘密、人心、情报交易打交道的灰色行当", "w": [2, 3, 1, 4]}, {"k": "B", "t": "守着孤本、精密器物或禁忌技艺的偏执守艺者", "w": [3, 2, 4, 2]}, {"k": "C", "t": "见惯代价与离别、不得不练出冷硬心肠的裁决者", "w": [4, 2, 2, 3]}, {"k": "D", "t": "游走于繁华表象之外、专替人收拾残局的暗夜行者", "w": [2, 3, 3, 3]}]}, {"id": 19, "stage": 2, "q": "如果能让你看一眼前世最后十分钟的记忆画面，但代价是彻底忘掉今生一段让你耿耿于怀的往事，你愿意吗？", "opts": [{"k": "A", "t": "愿意，我太想知道自己骨子里的执念究竟从哪来", "w": [1, 1, 4, 3]}, {"k": "B", "t": "愿意，正好顺手把那段早该清空的烂回忆一并删掉", "w": [3, 3, 2, 2]}, {"k": "C", "t": "不愿意，过去再震撼也结束了，我只抓手里攥得住的", "w": [4, 2, 1, 3]}, {"k": "D", "t": "不愿意，哪怕那段回忆很痛，它也是让我长出铠甲的证据", "w": [3, 2, 4, 2]}]}, {"id": 20, "stage": 2, "q": "归档封印前最后一项：如果这份档案真的精准扒出了你藏得最深的那一面，你看完后最可能做什么？", "opts": [{"k": "A", "t": "表面云淡风轻地关掉页面，心里却忍不住反复回味三天", "w": [2, 4, 3, 2], "egg": "别装作云淡风轻划走——这页档案关掉以后，里面那两句扎心的话你今晚熄灯前至少还会翻出来琢磨一遍。"}, {"k": "B", "t": "立刻截图发小红书或朋友圈，但偷偷把最扎心的那两句打上码", "w": [2, 3, 2, 3], "egg": "别忙着把「亲密关系暗门」那两句打上马赛克再发朋友圈——真正懂你的人，隔着码也能认出那是你。"}, {"k": "C", "t": "单独转给某个特别的人，假装随意地问一句“你看这像我吗”", "w": [1, 2, 4, 2], "egg": "既然打算假装随意转给那个人看，就别提前找好退路；他若是真的回了一句“太像了”，记得接住。"}, {"k": "D", "t": "默默存进相册私密文件夹，觉得终于被什么东西真正看穿了一次", "w": [3, 3, 4, 2], "egg": "把这张长图存进私密相册吧。难得有一次，你不用费力解释，也能被彻底认出来。"}]}];
+const ARCHETYPES = [{"id": "p01", "quad": "CP", "name": "维多利亚记忆当铺估价师", "codename": "精算孤岛", "rarity": "2.1%", "contrast": "外人眼里你体面、周全、分寸感极佳，跟谁都能聊上三句不冷场。可只有你自己知道，那副温和的营业微笑后面，其实摆着一架冷冰冰的黄铜天平——别人给多少真心、值不值得回礼，你在三秒内就已经标好了底价。", "aftereffects": ["心理明账极其清晰：谁帮过你一次你会记很久，谁敷衍过你一回你不会当场翻脸，只会在心里的估值表上直接把他折价清零。", "习惯提前演练最坏结局：哪怕一件事看着十拿九稳，你脑子里也永远备好了 B 计划和全身而退的体面说辞。", "极度反感无边界套近乎：关系还没熟到那一步，对方只要稍微越界试探，你表面笑着附和，心里已经默默挂上了歇业牌。", "情绪从不当街外露：哪怕内心早已翻江倒海，你也能端着一杯凉茶把眼前这场体面戏演完，等关上门再独自清点损耗。"], "intimacy": "你最矛盾的地方在于：别人对你太好时，你的第一反应不是雀跃，而是暗暗估量这份好会不会附带隐性债务。你习惯把脆弱锁进保险柜，唯独容不得对方把你的克制当成理所当然，或当面一套背后一套。一旦确认对方失信，你不会大闹，只会安静地连本带利收回所有偏爱。", "talent": "「冷感止损力」——在情绪最容易失控的博弈与职场局里，你天生能剥离噪音、一眼看清筹码与底牌，极少做亏本买卖。", "advice": "感情和信任不是典当行，算得太准虽然永远不会赔本，但也可能把那个原本愿意免费递伞的人拦在了门外。", "verdict": "「你给世间万物都标了底价，唯独不肯低估自己的防线。」", "soulmate": ["蒸汽钟楼时间校准官", "同样信奉分寸感，不用寒暄就能默契对齐节奏"], "rival": ["孤岛灯塔守夜记录员", "你算计利弊，他偏偏为了一点微光不计代价"]}, {"id": "p02", "quad": "CP", "name": "民国租界无名听风人", "codename": "静水潜影", "rarity": "1.9%", "contrast": "在大多数人眼里，你好说话、不争不抢，甚至有点透明得让人放心。其实你根本不是没脾气，你只是太擅长无缝切换成别人想看到的样子——你坐在聚会最不起眼的灯光死角，手里端着茶，耳朵却把全场人的虚实全听了个干净。", "aftereffects": ["三秒锁定全场死角：进任何陌生包厢或会议室，你本能会避开焦点位，挑一个既不起眼又能看清所有出口和微表情的座位。", "擅长看破不说破：哪怕一眼识破对方在拙劣撒谎，你也会配合着微笑点头，把这笔异常悄悄记在脑海里的暗档中。", "切换面具零延迟：面对不同圈层的人，你能瞬间调出最得体稳妥的语气和人设，事后却常常觉得疲惫又抽离。", "对语气变化极其敏锐：别人回消息少了一个句号、停顿慢了两秒，你表面什么都不问，心里已经自动拉响了二级警报。"], "intimacy": "你在关系里最大的隐痛是「太清醒，所以很难彻底沉溺」。你渴望有人能透过层层伪装认出真正的你，可当对方真的试图撬开你的壳时，你又会条件反射往后退半步。你的翻脸死穴是虚伪与背刺——只要被你抓住一次背后小动作，你会微笑着把对方彻底移出核心名单。", "talent": "「局势听风力」——别人还在听台面上的漂亮话，你已经从微小的停顿和利益链里预判出了三个月后的风向。", "advice": "偶尔允许自己在值得信赖的人面前显得笨拙一点，一直保持完美潜伏状态，连真心靠近你的人都会找不到入口。", "verdict": "「你在喧嚣里戴着最稳妥的面具，却把所有真话留给了黑夜。」", "soulmate": ["宋代夜行司掌灯人", "都在暗处守规矩，一个眼神就能接上暗号"], "rival": ["棋局幕后执子裁决师", "两个都不肯亮底牌的老狐狸，见面就是无声交锋"]}, {"id": "p03", "quad": "CP", "name": "蒸汽钟楼时间校准官", "codename": "秩序洁癖", "rarity": "2.4%", "contrast": "平时看着温和有礼、条理分明，像一台从不出故障的精密仪器。可只有最亲近的人才见过你被临时打乱计划时的冷脸——你不是控制欲强，你只是把“一切按轨道运行”当成了对抗未知混乱的最后一层盔甲。", "aftereffects": ["对临时变卦有生理性不适：哪怕只是约好出门前十分钟被通知改地点，你嘴上说着没关系，心里的齿轮其实已经卡壳半天。", "强迫症式的收尾习惯：无论是聊天、工作还是拆一封信，你都受不了留着毛躁的线头，必须自己亲手整理干净才睡得着。", "情绪延迟爆发机制：事发当下你冷静得像个旁观者，优先把烂摊子收拾利落，直到深夜独处时疲惫和委屈才会后知后觉涌上来。", "极度珍惜个人时间领地：你可以大方请人吃饭，但极其反感别人毫无征兆地占用你的独处时段或打断你的心流。"], "intimacy": "你在亲密关系里最怕的不是吵架，而是“不可预测的忽冷忽热”。只要对方给足了确定性和边界感，你能给出极其稳定、长情的托底；但只要对方屡次爽约、敷衍或替你做决定，你体内的安全阀会立刻落锁，冷静地把这段关系归档报废。", "talent": "「混沌重构力」——再乱的一团麻，落到你手里都能在极短时间内拆出清晰节点、排好优先级并稳稳落地。", "advice": "人生里最好看的风景往往长在计划表之外。试着每周留出两小时什么都不安排的空白，发条松一格不会毁了整座钟楼。", "verdict": "「你校准了每一秒不该出错的刻度，却忘了给自己留一段走神的时间。」", "soulmate": ["维多利亚记忆当铺估价师", "一个管刻度一个管天平，相处省心到极点"], "rival": ["末班幽灵列车检票官", "你死守秩序，他却永远跟着感觉随时改道"]}, {"id": "p04", "quad": "CP", "name": "雾都契约公证人", "codename": "边界守卫", "rarity": "2.7%", "contrast": "别人总夸你靠谱、嘴严、做事滴水不漏，什么秘密都敢往你这儿倒。可没人发现，你其实从不轻易把自己的底牌交给任何人——你像雾都里那位穿着深灰大衣的公证人，帮所有人见证誓言，唯独自己从不在情绪上头时签字。", "aftereffects": ["自带隐形社交安全线：谁能进客厅、谁只能站在门口寒暄，你心里画得一清二楚，极少因为一时热血就把交浅言深当常态。", "天生厌恶道德绑架：平时你好说话归好说话，但只要有人试图拿“咱们关系这么好”来逼你妥协，你会瞬间冷下脸拒绝。", "重诺但也极度记仇：你答应别人的事拼命也会兜底，所以对那些轻飘飘画大饼、随口爽约的人有着本能的生理厌恶。", "习惯保留最终解释权：再好的关系，你的手机密码、精神角落和退路永远只握在自己手里，绝不把命脉交给第二个人。"], "intimacy": "你不是不会爱，而是把「承诺」看得太重，重到不敢随便开口。你在观察期会显得克制甚至有点慢热，一旦通过考验，你其实是极其护短且靠得住的人。可只要对方触碰了底线——比如敷衍欺骗或消费你的善意，你会当场撕毁契约，连回头看一眼都懒得。", "talent": "「高信誉锚点」——你的分寸感与契约精神自带稀缺信任溢价，无论合作还是带队，别人都本能愿意把核心筹码交给你。", "advice": "把防线筑得滴水不漏固然安全，但偶尔卸下公证人的冷静，允许一次稍微“不合算”的心动，也没那么可怕。", "verdict": "「你见证了世间无数誓言失效，所以只肯在清醒时递出真心。」", "soulmate": ["古代刑司无名录事", "同样极看重是非分寸，绝不玩虚伪试探"], "rival": ["暗阁灰市情报清算人", "你讲契约底线，他只看当下筹码能不能赢"]}, {"id": "p05", "quad": "IC", "name": "中世纪禁书残页修补师", "codename": "精密孤岛", "rarity": "1.8%", "contrast": "外人眼里的你，情绪稳得像一潭深水，客气、体面，极少失态。可只有关上门，你才会摘下那副恰到好处的礼貌面具。你从不真正在人群中心沉溺，就像当年在昏暗修道院里小心剥开火漆、修补残页的守艺者——哪怕身处喧闹，你也习惯隔着一层毛玻璃冷眼校准一切。", "aftereffects": ["习惯性预演灾变：大事还没落地，你的脑子已经把最坏的三个结局和撤退路线排练完毕，别人以为你淡定，其实是你早按死了失控。", "把异常细节当孤本封存：遇到荒唐事或反常信号，你第一反应不是尖叫，而是冷静观察取证，把每个破绽默记归档以备不时之需。", "偏爱暗处观察全局：进陌生局总能三秒锁定角落视野位，不爱抢风头，但谁在演戏、谁在试探，你全看得一清二楚。", "绝不轻易删掉旧伤：那些让你吃过亏的教训，你从不急着遗忘，反而把它们打磨成随时提醒自己清醒的硬壳。"], "intimacy": "别人一旦毫无保留地拼命对你好，你表面笑着稳稳接住，背地里却会悄悄把戒备线再拉高一格，反复揣摩对方图什么。哪怕关系再近，心里也永远留着一道随时反锁的退路。你的死穴极清晰：容不得半点越界窥探或替你做决定。一旦踩线，你不会歇斯底里，只会诡异地冷静下来完成彻底切割。", "talent": "「逆境执棋力」——越是混乱失序、人人自危的烂摊子，你的直觉和推演精度反而越高，天生适合做规则拆解者与危机操盘手。", "advice": "并非所有靠近都藏着暗算。偶尔允许计划脱轨一厘米，天塌不下来，一直把发条上到最满，最先磨碎的会是你自己。", "verdict": "「你替世间修补裂痕，却亲手锁死了自己的暗门。」", "soulmate": ["宋代夜行司掌灯人", "不用解释，他一眼就懂你沉默背后的防备"], "rival": ["暗阁灰市情报清算人", "两个幕后控局狂，谁都不肯先交出底牌"]}, {"id": "p06", "quad": "IC", "name": "宋代夜行司掌灯人", "codename": "暗夜明眸", "rarity": "1.6%", "contrast": "白天你在人群里看着随和安静，甚至有点懒洋洋的不好胜。可一旦夜深人静或者局势起雾，你骨子里那股极其锐利的警觉就会瞬间苏醒——你就像提着一盏防风灯穿行在宵禁长街的掌灯人，看惯了幽暗里的人心鬼蜮，却依然守着最后一点不动声色的体面。", "aftereffects": ["自带“要出事”的第六感：很多时候你还没拿到确凿证据，光凭对方一个躲闪的眼神或多余的解释，就已经预感到了结局。", "深夜才是精神黄金期：白天被迫应付各种社交寒暄让你精力掉电极快，只有凌晨彻底安静下来，你才觉得灵魂重新回到了身体里。", "嘴毒但极具精准度：平时懒得评价别人，可一旦被逼急了开口，往往一句话就能精准戳穿对方藏得最深的虚伪和软肋。", "习惯替身边人留后手：嘴上说着不管闲事，真到关键时刻，默默把隐患拦在门外、替人兜底收拾残局的往往还是你。"], "intimacy": "你最受不了的是「装傻」和「敷衍」。你可以接受一个人笨拙、有缺点，但绝对忍不了对方明明心里有鬼还把你当傻子糊弄。你在亲密关系里像一盏只对特定人亮起的灯——只要对方够真诚，你极其护短；一旦发现对方不诚实，你吹灭灯转身走得比谁都干脆。", "talent": "「人性透视眼」——你对情绪动机和谎言微表情有着近乎本能的识别力，极难被画大饼或 PU 话术洗脑。", "advice": "看透人心是一种天赋，但别让它变成你的牢笼。有时候明明看穿了小瑕疵，在不触碰底线的前提下，允许自己偶尔糊涂一次会轻松很多。", "verdict": "「你提灯照穿了长夜所有鬼魅，却只在无人的角落才肯放轻防备。」", "soulmate": ["中世纪禁书残页修补师", "同样清醒又克制，静静待在一块也不尴尬"], "rival": ["维多利亚记忆当铺估价师", "一个重暗夜道义，一个凡事讲究等价筹码"]}, {"id": "p07", "quad": "IC", "name": "密室遗物暗语破译员", "codename": "冷眼解码", "rarity": "2.2%", "contrast": "别人聊八卦听的是热闹，你听的却是言外之意和逻辑漏洞。你平时习惯把自己缩在安静的观察位上，对浮夸的社交表演提不起半点兴趣，却对那些藏在冰山底下的真实动机、隐秘规律有着近乎着迷的解析欲。", "aftereffects": ["听话自动翻译潜台词：别人一句轻飘飘的客套或抱怨，落进你耳朵里会自动拆解成“他真正想要的是什么”和“他没说出口的是什么”。", "极度讨厌低效废话：和脑回路不在一个频道的人沟通会让你迅速失去耐心，表面礼貌微笑，心里已经把对方静音了。", "对微小物证有惊人记忆：你可能记不住某人的生日，却能清清楚楚记得半年前他说过的一句自相矛盾的话。", "遇到怪事反而更冷静：越是突发状况或悬而未决的谜题，你越不会跟着人群恐慌，反而会下意识进入高度专注的解谜状态。"], "intimacy": "你在亲密关系里最容易吃亏的点，是「用破译密码的方式去猜爱意」。对方一个无心的举动，你容易在脑子里过度推导三层含义，把原本简单的事想得太复杂。你的翻脸点在于毫无真诚的敷衍——你可以陪人解难题，但绝不陪人演拙劣的剧本。", "talent": "「信息降维拆解力」——擅长从零碎混乱的线索里拼出完整真相，在调研、策划、产品洞察和复杂排错上具备碾压级直觉。", "advice": "有些人的沉默真的只是因为累了或发呆，不是藏了什么暗号。把过度分析的雷达偶尔关掉，直接开口问一句，能省掉你八成内耗。", "verdict": "「你破译了世间无数言外之意，却总在猜一句真心是不是暗语。」", "soulmate": ["民国租界无名听风人", "两个高频情报脑碰头，聊天全程免解释"], "rival": ["深海沉船信件打捞师", "你追着逻辑真相跑，他只关心情绪有没有被接住"]}, {"id": "p08", "quad": "IC", "name": "镜面回廊巡夜人", "codename": "双面清醒", "rarity": "1.5%", "contrast": "你身上有一种极迷人也极难摸透的疏离感——上一秒还能笑着跟大家融成一片，下一秒眼神一收，整个人就像退回了镜面背后。你太清楚别人想在镜子里看见什么，所以你总能精准折射出对方期待的样子，却把真正的自己藏在死角。", "aftereffects": ["人群中的高频抽离感：越是聚会喧闹、大家笑得前仰后合的时候，你越容易突然出神，觉得自己像在看一场静音默片。", "极强的共情模仿与反差：你其实一眼就能看穿别人的脆弱，所以很少让人难堪；可转过身，你又比谁都冷酷清醒。", "受不了被贴廉价标签：只要有人自以为很懂你、居高临下地评价你是什么样的人，你心里会立刻涌起一阵极度反感。", "独处时的绝对重启：哪怕今天没干什么重活，只要高强度社交超过三小时，你必须关进房间彻底静音才缓得过来。"], "intimacy": "你在关系里就像一面微凉的镜子：对方给三分真心，你绝不敢先交出五分。你骨子里其实极度渴望被某个人真正看穿，而不是爱上你配合演出来的那个“完美投影”。一旦发现对方爱上的只是顺从的假象，你会瞬间清醒抽离，彻底消失在对方的世界里。", "talent": "「高维同理与抽离」——既能一秒切入他人视角拿捏人心需求，又能随时抽身保持绝对客观，是天生的审美与心理操盘手。", "advice": "别总急着替别人当一面完美的镜子。偶尔把真实的棱角、不耐烦和偏爱直接摆上台面，能留下来的人才配走进回廊深处。", "verdict": "「你照见了无数人的真实模样，却从不让任何人轻易看清镜后的自己。」", "soulmate": ["古董八音盒调律匠", "懂你精致外壳下的疲惫，不强迫你时刻营业"], "rival": ["炼金密室毒理鉴定官", "一个擅长温柔折射，一个非要当场剖开见底"]}, {"id": "p09", "quad": "OS", "name": "孤岛灯塔守夜记录员", "codename": "温和孤岛", "rarity": "2.6%", "contrast": "外人总觉得你脾气好、情绪稳定、特别好相处，仿佛永远不会发火。可只有深夜关掉所有灯，你才承认自己心里其实住着一座四面环海的孤岛——你习惯替身边所有迷航的人亮着灯、递温暖，却从不开口喊谁来为你靠一次岸。", "aftereffects": ["永远先接住别人的烂摊子：哪怕自己明明已经累到快散架，只要身边人露出一点慌乱，你还是会下意识先替对方稳住局面。", "把“没事，我行”当成口头禅：你极其不擅长向人示弱求助，总怕给别人添麻烦，宁愿躲在被窝里默默消化完所有崩溃。", "失望攒够后的绝对静默：你从不会因为一件小事大吵大闹，你只是在心里悄悄记下一笔笔落空，等灯油彻底烧干，直接连夜退场。", "对旧物和细碎温柔有强执念：别人随口说过的一句暖心话、某个雨夜的细节，你可能会在心里珍藏好几年都不肯丢。"], "intimacy": "你在亲密关系里最让人心疼的暗门是：「一边拼命怕成为负担，一边在心底偷偷渴望有人能看穿你的逞强」。你可以扛下很多委屈，唯独扛不住在你难得鼓起勇气示弱、需要对方兜底的那一刻，对方轻飘飘地敷衍退缩——那一秒，你的灯塔就会彻底为他熄灭。", "talent": "「定海神针般的共情托底力」——你身上有一种让人莫名安心的磁场，在团队崩溃或他人低谷时，你的存在本身就是最稳的锚。", "advice": "你不是天生就该替所有人守夜的。把照亮别人的光分出三成留给自己，哪怕偶尔任性一回、喊一声“我今天也很累”，值得的人不会走。", "verdict": "「你替所有迷航的人亮着灯，却从未等来为你靠岸的船。」", "soulmate": ["深海沉船信件打捞师", "同样珍视没说出口的温柔，彼此不用逞强"], "rival": ["暗阁灰市情报清算人", "你守着人心温度，他只认筹码与输赢"]}, {"id": "p10", "quad": "OS", "name": "深海沉船信件打捞师", "codename": "潜海拾遗", "rarity": "2.3%", "contrast": "表面上你随性、淡然，好像什么事都能一笑置之。可你的记忆力其实带着某种宿命般的执拗——别人早就翻篇忘干净的承诺、没寄出的心意、戛然而止的告别，全被你一封封打捞起来，安安静静封存在心底最深的海沟里。", "aftereffects": ["极度细腻的感官记忆：一段特定旋律、某种下雨前的空气味道，或者一句似曾相识的停顿，都能瞬间把你拉回好几年前的某个傍晚。", "不擅长草草结束一段关系：哪怕嘴上说着“算了都过去了”，只要没得到一个体面清晰的句号，你心里总会隐隐留着一根细刺。", "天生对破碎与遗憾有共鸣：比起金碧辉煌的完美故事，你反而总会被那些带点遗憾、克制又真挚的细节狠狠戳中。", "习惯用沉默替自己疗伤：难过到极点的时候，你不会满世界找人倾诉，而是像潜入深海一样彻底断联，等自己修补好再浮出水面。"], "intimacy": "你最容易在亲密关系里陷入的拉扯是：对方对你好时你会觉得沉重、怕还不起这份深情，可一旦真的动了心，你又比谁都长情执拗。你的死穴是「被敷衍和被轻慢」——你把真心当成稀世孤本递出去，绝不容许对方像废纸一样随手丢弃。", "talent": "「穿透表象的情绪审美力」——你能捕捉到 99% 的人忽略掉的微妙情感与故事质感，天生自带极强的创作、表达与治愈感染力。", "advice": "沉在海底的信就让它留在海底吧。一直回头打捞旧日遗憾，双手占满了，就没法接住正在向你游过来的新光亮。", "verdict": "「你打捞了那么多没寄出的旧温柔，却始终没学会放过自己。」", "soulmate": ["孤岛灯塔守夜记录员", "一个守着海面微光，一个懂海底所有沉默"], "rival": ["密室遗物暗语破译员", "你守着残缺的美感，他非要把每份情绪拆成公式"]}, {"id": "p11", "quad": "OS", "name": "古董八音盒调律匠", "codename": "微光守艺", "rarity": "2.9%", "contrast": "你看着柔和、安静、甚至带点不食人间烟火的松弛感，其实骨子里有着极其偏执的审美洁癖和精神底线。你不在乎世俗意义上的大吵大闹，只在乎自己手里那点微小的频率准不准、眼前这个人跟自己是不是同一个频道。", "aftereffects": ["对氛围和细节极其挑剔：哪怕只是一句没分寸的玩笑、一个粗糙敷衍的眼神，都能瞬间毁掉你对一个人原本建立的好感。", "极度慢热但极其专一：进入你精神世界需要经过漫长的调音期，可一旦音准对上了，你能给人长达数年不变的偏爱与耐心。", "用“自洽”隔离外界喧嚣：别人都在焦虑内卷跟风的时候，你总能退回自己的小世界里，靠专注做一件喜欢的小事把自己哄好。", "隐秘的完美主义内耗：哪怕外人已经觉得你做得够好了，只要你自己听出一丝走音的瑕疵，就会在深夜反复复盘停不下来。"], "intimacy": "你对亲密关系的期待其实很纯粹——不求轰轰烈烈，只求「不用费力解释就能同频」。你表面看起来温柔随和，一旦对方长期忽视你的情绪频率、或者用粗暴的态度评判你的热爱，你会不动声色地合上盖子，再也不为他响起半个音符。", "talent": "「极致质感打磨力」——别人做产品和内容只求及格交差，你对节奏、细节与氛围的偏执，能把普通东西做出让人上瘾的高级感。", "advice": "世上本来就没有绝对零误差的齿轮。接受一点小小的走音和不完美，反而能让紧绷的发条走得更久、更自在。", "verdict": "「你把最温柔的旋律藏在发条深处，只等一个听懂杂音的人。」", "soulmate": ["镜面回廊巡夜人", "懂你的审美分寸，绝不会粗暴打碎你的宁静"], "rival": ["蒸汽钟楼时间校准官", "你听的是情绪余韵，他只盯着分秒误差不放"]}, {"id": "p12", "quad": "OS", "name": "末班幽灵列车检票官", "codename": "渡夜行者", "rarity": "2.0%", "contrast": "你身上带着一种奇妙的「时代错位感」——明明活在热热闹闹的当下，却总觉得自己像个中途借宿的过客。你见过太多聚散离合，所以比同龄人更早学会了温和地送别，也更早把“谁都可能半路下车”刻进了潜意识。", "aftereffects": ["自带聚散预警机制：关系越好的时候，你偶尔反而会闪过一丝“以后散了怎么办”的淡淡抽离感，提前替自己做好心理缓冲。", "极度珍惜短暂的同频瞬间：哪怕只是深夜和陌生人聊透了一段话、或者某个安静的夜晚，你都会发自内心地觉得珍贵。", "绝不死缠烂打的体面：只要察觉到对方已经准备到站下车了，哪怕心里再舍不得，你也会亲手替对方打好票、笑着目送背影。", "外表随和内核极度独立：你享受陪伴，但从不把安全感押注在任何人身上，一个人坐完全程对你来说早已习以为常。"], "intimacy": "你最隐蔽的弱点，是「因为太怕离别，所以总是先一步做好独自前行的准备」。当有人笃定地告诉你“我不会走”时，你一边心软动容，一边又忍不住悄悄测试对方的底线。只有真正陪你熬过几次冷场和试探、依然稳稳坐在旁边的人，才能让你彻底卸下戒备。", "talent": "「超然共情与叙事力」——你既有置身事外的通透视野，又有体谅众生的柔软慈悲，极擅长讲出直击人心的故事和洞察。", "advice": "别总急着在刚上车时就预演告别。这一站既然有人愿意陪你一起看窗外的夜色，就安心把头靠过去歇一会儿吧。", "verdict": "「你温柔地送别了每一个提前到站的人，却忘了问谁愿意陪你坐到终点。」", "soulmate": ["古董八音盒调律匠", "两个慢半拍的浪漫孤岛，凑在一块刚好抵御长夜"], "rival": ["雾都契约公证人", "你顺着宿命流动，他偏要每一站都签字画押"]}, {"id": "p13", "quad": "CI", "name": "暗阁灰市情报清算人", "codename": "冷感控局", "rarity": "1.4%", "contrast": "平时不熟的人可能觉得你礼貌克制、甚至有点斯文，可一旦真正触及利益、原则或底线，你骨子里那股极度冷静、一剑封喉的狠劲就会瞬间露出来。你从不靠扯着嗓子吵架赢人，你只负责把所有底牌摊在桌上完成清算。", "aftereffects": ["天然具备筹码视角：看任何复杂的局，你三秒就能剥掉情绪包装，直指核心问题：“谁受益、谁背锅、我手里握着什么牌”。", "极度反感蠢而不自知：你可以容忍对手够强，但最受不了猪队友在关键节点拖后腿，或者有人用拙劣的伎俩在你面前班门弄斧。", "崩溃时反而诡异地冷静：越是天塌下来的危急时刻，你越不会慌乱哭泣，反而肾上腺素拉满，冷静到连自己都觉得陌生。", "翻脸从不提前预告：你在给过机会却依然被消耗之后，不会废话讲道理，直接干脆利落地完成止损与拉黑切割。"], "intimacy": "你在亲密关系里其实极度慕强且看重坦诚。你最讨厌绵里藏针的试探和廉价的情绪勒索，谁要是敢拿冷暴力逼你就范，你只会比对方更冷、更绝情。可如果你遇到一个势均力敌、坦荡不玩心眼的伴侣，你反而会把锋芒全朝外，把最稀缺的护短留给对方。", "talent": "「破局清算力」——天生适合做操盘手、谈判者与高风险决策者，在别人都优柔寡断的内耗期，你一刀下去就能定乾坤。", "advice": "世界不只有棋局和输赢。在安全的关系里偶尔卸下清算人的冷硬，让人看看你盔甲底下那点热乎气，不会显得你软弱。", "verdict": "「你从不靠喧哗赢下牌局，你只负责在终场前安静清算所有底牌。」", "soulmate": ["棋局幕后执子裁决师", "强强联手不废话，一个眼神就能完成双线合围"], "rival": ["中世纪禁书残页修补师", "两个防备拉满的顶级脑，见面三句话就开始暗暗较劲"]}, {"id": "p14", "quad": "CI", "name": "古代刑司无名录事", "codename": "铁面记档", "rarity": "1.7%", "contrast": "你表面看着寡言、克制、不爱掺和是非，其实心里悬着一把极其严苛的标尺。你就像在昏黄烛火下默默誊写卷宗的刑司录事——谁亏欠过谁、哪件事违背了公道，你嘴上不说，心里那本是非账却记得一笔不差。", "aftereffects": ["对虚伪和双标零容忍：别人可能图省事睁一只眼闭一只眼，可你看到明目张胆的欺软怕硬或颠倒黑白，心底那股冷火立刻就烧起来了。", "情绪极度克制的毒舌：你很少失态骂人，可一旦被踩到痛处反击，每句话都像呈堂证供一样条理清晰、字字诛心。", "极强的自我审视习惯：你不仅对是非严格，对自己其实更狠——犯过一次的错绝不允许重演，常常把自己逼得太紧。", "宁缺毋滥的社交洁癖：宁可一个人安安静静待着，也绝不为了合群去迎合自己打心底看不起的圈子。"], "intimacy": "你的爱恨分明到近乎残酷：在白名单里的人，你怎么护着、怎么帮衬都愿意；可一旦有人因为背叛、贪婪或轻慢掉进你的黑名单，就再也没有上诉翻案的机会。你从不拖泥带水，删掉一个人就像合上一本结案卷宗一样干脆。", "talent": "「是非洞察与铁腕执行力」——极难被情感绑架和短期利益迷惑，在风控、审核、战略复盘与原则把控上极具权威感。", "advice": "对自己别总像审犯人一样严苛。人本来就允许走弯路、犯小错，偶尔给自己签一张“免责特赦令”，肩膀会轻松很多。", "verdict": "「你把人世间的是非全记进了冷硬的卷宗，却忘了替自己留一页宽恕。」", "soulmate": ["雾都契约公证人", "都认死理、重信誉，做搭档背靠背完全不用防备"], "rival": ["民国租界无名听风人", "你讲黑白铁律，他却偏偏游走在灰色地带如鱼得水"]}, {"id": "p15", "quad": "CI", "name": "炼金密室毒理鉴定官", "codename": "冷锋验真", "rarity": "1.3%", "contrast": "别人容易被甜言蜜语、精致包装和群体狂热冲昏头脑，你却天生自带一层抗毒血清。越是人人吹捧的东西，你越会下意识拿滴管取一滴样本放到灯下细看——你不是悲观，你只是习惯先验清楚里面有没有掺毒，再决定要不要入口。", "aftereffects": ["对过度热情自带逆反心理：别人越是急着推销、拼命示好或催你立刻做决定，你的警报器响得越欢，反而越冷静地往后退。", "习惯用极限测试验真心：哪怕心里已经开始在意一个人，你偶尔还是会忍不住抛出一句带刺的冷话，看看对方是不是真的接得住。", "一针见血的去魅能力：任何浮夸的人设或画大饼承诺，在你眼前撑不过十分钟就会被拆解得干干净净，想忽悠你比登天还难。", "偏爱高浓度、真实的极致体验：比起浅尝辄止的泛泛之交，你宁可去碰一点危险但滚烫的绝对真诚。"], "intimacy": "你在亲密关系里最容易伤人也伤己的地方在于「试探太多，怕痛所以先亮刺」。你习惯先确认对方会不会背叛、能不能经得起考验，才肯慢慢交出软肋。其实只要对方够稳、经得住你前两轮冷面验毒，你褪掉防备后的热烈和忠诚会让对方彻底惊艳。", "talent": "「反共识狙击力」——在盲从的浪潮里永远保持独立判断，极其擅长发现隐藏漏洞、剔除伪需求并抓住真正的高价值机会。", "advice": "验毒是为了保护自己，不是为了把所有饭菜都倒掉。已经验过三次没毒的那个人，就放心吃一口吧，别再往里滴试剂了。", "verdict": "「你验穿了世间所有裹着糖衣的剧毒，却差点错过了递到嘴边的真心。」", "soulmate": ["密室遗物暗语破译员", "两个硬核清醒脑，互相试探完直接成为最铁盟友"], "rival": ["镜面回廊巡夜人", "你非要剥皮验真，他却偏偏把真话藏在三层镜影后"]}, {"id": "p16", "quad": "CI", "name": "棋局幕后执子裁决师", "codename": "幕后棋手", "rarity": "1.1%", "contrast": "你从不热衷于站到聚光灯下抢掌声，因为你很早就看明白了一件事：真正决定结局走向的，从来不是台前喊得最大声的棋子，而是坐在阴影里安静挪动规则的人。你的野心和锋芒藏得极深，不动则已，一动必有后招。", "aftereffects": ["下意识预判三步之后的连锁反应：别人还在纠结眼前这一句怎么回，你已经算到了说完这句话后对方会怎么接、下一步怎么收尾。", "极度享受低调掌控全局的感觉：功劳和虚名可以让给别人去背，但关键开关和退路，必须稳稳攥在你自己掌心。", "对情绪化失控充满轻蔑：你认为真正的狠角色从不靠发脾气吓人，把情绪收进袖口、笑着把对手逼入死角才叫高级。", "内心藏着极强的孤独感：因为看透了太多表象下的规则，能真正和你聊到一块、听懂你棋路的人其实少之又少。"], "intimacy": "你在关系里最大的难题，是「很难真正卸下操盘手的角色」。就算谈恋爱，你也会下意识权衡进退、控制暴露脆弱的比例，生怕一旦交出主动权就会满盘皆输。能让执棋人心甘情愿投降的，从来不是卑微讨好，而是那个直接掀翻棋盘、拉着你手让你歇会儿的人。", "talent": "「顶层格局与资源整合力」——天生具备俯瞰全局的架构思维，擅长借力打力、用最小成本撬动最大杠杆，注定不甘于长期给人打下手。", "advice": "偶尔做一次不计胜负的局中人吧。把人生下成一盘零失误的棋固然厉害，但没走错一步的棋局，往往也少了一点让人心跳加速的惊喜。", "verdict": "「你算尽了满盘胜负的退路，唯独算漏了自己也会渴望一场不设防的沉溺。」", "soulmate": ["暗阁灰市情报清算人", "顶级幕后双排，一个定规则一个清障碍"], "rival": ["孤岛灯塔守夜记录员", "你把一切当棋局推演，他却只凭一腔孤勇破了你的算计"]}];
+
+/* ============================================================
+   1. DUAL-LAYER SOUND ENGINE (WAV files + Web Audio Fallback)
+   ============================================================ */
+const SoundEngine = (() => {
+  let enabled = true;
+  let ctx = null;
+  let bgmAudio = null;
+  let bgmOscStarted = false;
+  let bgmGainNode = null;
+  let tickTimer = null;
+
+  const wavMap = {
+    paper: './audio/sfx_paper_flip.wav',
+    click: './audio/sfx_typewriter_click.wav',
+    wax: './audio/sfx_wax_seal.wav',
+    deny: './audio/sfx_lock_denied.wav',
+    unlock: './audio/sfx_unlock_chime.wav',
+    bgm: './audio/bgm_darkroom_ambient.wav'
+  };
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function synthSfx(type) {
+    const c = ensureCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    if (type === 'click') {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(1400, now);
+      o.frequency.exponentialRampToValueAtTime(220, now + 0.05);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      o.connect(g).connect(c.destination);
+      o.start(now); o.stop(now + 0.065);
+    } else if (type === 'paper') {
+      const buf = c.createBuffer(1, c.sampleRate * 0.22, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.07));
+      const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1100;
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      src.connect(f).connect(g).connect(c.destination);
+      src.start(now);
+    } else if (type === 'wax') {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(120, now);
+      o.frequency.exponentialRampToValueAtTime(40, now + 0.28);
+      g.gain.setValueAtTime(0.42, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      o.connect(g).connect(c.destination);
+      o.start(now); o.stop(now + 0.34);
+    } else if (type === 'deny') {
+      [0, 0.13].forEach((delay, i) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(i === 0 ? 170 : 132, now + delay);
+        g.gain.setValueAtTime(0.14, now + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.12);
+        o.connect(g).connect(c.destination);
+        o.start(now + delay); o.stop(now + delay + 0.13);
+      });
+    } else if (type === 'unlock') {
+      [293.66, 349.23, 440, 523.25, 659.25].forEach((freq, idx) => {
+        const t0 = now + idx * 0.09;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, t0);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(0.14, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 1.1);
+        o.connect(g).connect(c.destination);
+        o.start(t0); o.stop(t0 + 1.15);
+      });
+    }
+  }
+
+  function play(type) {
+    if (!enabled) return;
+    ensureCtx();
+    try {
+      const a = new Audio(wavMap[type]);
+      a.volume = type === 'click' ? 0.45 : 0.72;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => synthSfx(type));
+    } catch (e) {
+      synthSfx(type);
+    }
+  }
+
+  function startBgm() {
+    if (!enabled) return;
+    ensureCtx();
+    if (!bgmAudio) {
+      try {
+        bgmAudio = new Audio(wavMap.bgm);
+        bgmAudio.loop = true;
+        bgmAudio.volume = 0.28;
+        bgmAudio.play().catch(() => startFallbackAmbient());
+      } catch (e) {
+        startFallbackAmbient();
+      }
+    } else if (bgmAudio.paused) {
+      bgmAudio.play().catch(() => startFallbackAmbient());
+    }
+  }
+
+  function startFallbackAmbient() {
+    if (!enabled || bgmOscStarted) return;
+    const c = ensureCtx();
+    if (!c) return;
+    bgmOscStarted = true;
+    bgmGainNode = c.createGain();
+    bgmGainNode.gain.value = 0.032;
+    bgmGainNode.connect(c.destination);
+    [73.42, 110.0].forEach(f => {
+      const o = c.createOscillator();
+      o.type = 'sine'; o.frequency.value = f;
+      o.connect(bgmGainNode); o.start();
+    });
+    let flip = false;
+    tickTimer = setInterval(() => {
+      if (!enabled) return;
+      const now = c.currentTime;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(flip ? 1900 : 2250, now);
+      flip = !flip;
+      g.gain.setValueAtTime(0.022, now);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + 0.045);
+      o.connect(g).connect(c.destination);
+      o.start(now); o.stop(now + 0.05);
+    }, 1000);
+  }
+
+  function toggle() {
+    enabled = !enabled;
+    if (!enabled) {
+      if (bgmAudio) bgmAudio.pause();
+      if (bgmGainNode && ctx) bgmGainNode.gain.setValueAtTime(0, ctx.currentTime);
+    } else {
+      if (bgmGainNode && ctx) bgmGainNode.gain.setValueAtTime(0.032, ctx.currentTime);
+      startBgm();
+      play('click');
+    }
+    return enabled;
+  }
+
+  return { play, startBgm, toggle };
+})();
+
+/* ============================================================
+   2. DETERMINISTIC PASSCODE VERIFICATION (Matches Python 100%)
+   ============================================================ */
+const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const MASTER_TEST_CODES = new Set(["049VIP", "049TEST", "MUSE049"]);
+
+function computeChecksum(core4) {
+  const s = core4.toUpperCase() + "ARCH049_SH_2026";
+  let h1 = 5381 >>> 0;
+  let h2 = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    const o = s.charCodeAt(i);
+    h1 = (Math.imul(h1, 33) ^ o) >>> 0;
+    h2 = Math.imul((h2 ^ o) >>> 0, 16777619) >>> 0;
+  }
+  return ALPHABET[h1 % ALPHABET.length] + ALPHABET[h2 % ALPHABET.length];
+}
+
+function validatePasscode(raw) {
+  const cleaned = (raw || "").trim().toUpperCase().replace(/[\s\-_]/g, "");
+  if (MASTER_TEST_CODES.has(cleaned)) return true;
+  // Expected cleaned format: 049 + 4 core + 2 checksum = 9 chars
+  if (cleaned.length === 9 && cleaned.startsWith("049")) {
+    const core = cleaned.slice(3, 7);
+    const chk = cleaned.slice(7, 9);
+    for (const ch of core) if (!ALPHABET.includes(ch)) return false;
+    return computeChecksum(core) === chk;
+  }
+  return false;
+}
+
+/* ============================================================
+   3. STATE & PROFILING ENGINE
+   ============================================================ */
+let curIdx = 0;
+let answers = {}; // { 1: optObj, ... }
+let unlocked = localStorage.getItem("arch049_unlocked") === "1";
+let currentReport = null;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function calcDimensions(maxQ) {
+  let c = 0, p = 0, o = 0, i = 0;
+  for (let q = 1; q <= maxQ; q++) {
+    const ans = answers[q];
+    if (ans) {
+      c += ans.w[0]; p += ans.w[1]; o += ans.w[2]; i += ans.w[3];
+    }
+  }
+  const scale = maxQ === 10 ? 38 : 74;
+  const norm = v => Math.min(97, Math.max(58, Math.round(52 + (v / scale) * 45)));
+  return {
+    raw: [c, p, o, i],
+    control: norm(c),
+    persona: norm(p),
+    obsession: norm(o),
+    insight: norm(i)
+  };
+}
+
+function pickArchetype(dims) {
+  const [c, p, o, i] = dims.raw;
+  // Determine dominant quadrant among CP, IC, OS, CI
+  const qScores = {
+    CP: c * 1.05 + p * 1.12,
+    IC: i * 1.1 + c * 0.92 + p * 0.25,
+    OS: o * 1.35 + p * 0.65,
+    CI: c * 1.08 + i * 1.08 - o * 0.15
+  };
+  let bestQ = "IC";
+  let bestVal = -999;
+  for (const [k, v] of Object.entries(qScores)) {
+    if (v > bestVal) { bestVal = v; bestQ = k; }
+  }
+  const pool = ARCHETYPES.filter(a => a.quad === bestQ);
+  // Deterministic subtype selector from answer hash
+  let hash = 0;
+  for (let q = 1; q <= 20; q++) {
+    if (answers[q]) hash = (hash * 7 + answers[q].k.charCodeAt(0) * q) % 997;
+  }
+  return pool[hash % pool.length];
+}
+
+function makeArchiveCode() {
+  let h = 17;
+  for (let q = 1; q <= 20; q++) {
+    if (answers[q]) h = (h * 31 + answers[q].k.charCodeAt(0)) & 0xFFFF;
+  }
+  const a = ALPHABET[h % ALPHABET.length];
+  const b = ALPHABET[(h >> 4) % ALPHABET.length];
+  const c = ALPHABET[(h >> 8) % ALPHABET.length];
+  return `#049-${a}${b}${c}`;
+}
+
+/* ============================================================
+   4. RENDER QUIZ, PAYWALL, AND RESULT
+   ============================================================ */
+function renderQuestion() {
+  const item = QUESTIONS[curIdx];
+  const pct = Math.round(((curIdx + 1) / 20) * 100);
+  document.getElementById("progLabel").textContent = `QUESTION ${String(item.id).padStart(2, "0")} / 20`;
+  document.getElementById("progPct").textContent = `SYNC ${pct}%`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+
+  const badge = document.getElementById("stageBadge");
+  if (item.stage === 1) {
+    badge.textContent = "STAGE 01 · 免费表层侧写";
+    badge.className = "stage-badge";
+  } else {
+    badge.textContent = "STAGE 02 · 潜意识暗面审讯（已解封）";
+    badge.className = "stage-badge deep";
+  }
+
+  document.getElementById("qText").textContent = `${item.id}. ${item.q}`;
+  const optList = document.getElementById("optList");
+  optList.innerHTML = "";
+  item.opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn" + (answers[item.id] && answers[item.id].k === opt.k ? " picked" : "");
+    btn.innerHTML = `<span class="opt-k">${opt.k}.</span><span>${opt.t}</span>`;
+    btn.onclick = () => {
+      SoundEngine.play("click");
+      answers[item.id] = opt;
+      btn.classList.add("picked");
+      setTimeout(() => {
+        if (curIdx === 9 && !unlocked) {
+          SoundEngine.play("deny");
+          renderPaywall();
+          showScreen("scr-paywall");
+        } else if (curIdx < 19) {
+          curIdx++;
+          SoundEngine.play("paper");
+          renderQuestion();
+        } else {
+          SoundEngine.play("wax");
+          renderResult();
+          showScreen("scr-result");
+        }
+      }, 180);
+    };
+    optList.appendChild(btn);
+  });
+
+  document.getElementById("btnPrev").style.visibility = curIdx > 0 ? "visible" : "hidden";
+}
+
+function renderPaywall() {
+  const dims10 = calcDimensions(10);
+  const previewArch = pickArchetype(dims10);
+  const code = makeArchiveCode();
+  const q1Tag = answers[1]?.tag || "旧门后的神秘物件";
+  const q3Tag = answers[3]?.tag || "古老展柜里的异常藏品";
+
+  document.getElementById("p1Code").textContent = code;
+  document.getElementById("p1Def").textContent = `${Math.max(dims10.control, dims10.persona)}%`;
+  document.getElementById("p1LockedProf").textContent = `████████ · 全网稀有度前 ${previewArch.rarity}`;
+  document.getElementById("p1EchoHint").textContent = `提示：检测到你对「${q1Tag}」存在极强潜意识共鸣`;
+
+  const toneLine = dims10.control >= dims10.obsession
+    ? "外人总以为你情绪稳重、客气随和，其实你在大多数社交场合都开着“自动驾驶”——嘴上附和着没关系，心里早把退路和底线划得一清二楚。"
+    : "你习惯把最锋利的敏锐藏在温和外壳底下，嘴上总说“没事我能处理”，却总在深夜对某些没说完的遗憾反复反刍。";
+
+  document.getElementById("p1Summary").innerHTML =
+    `<strong>已破译的表层侧写：</strong><br/>${toneLine} 结合你停留在「${q3Tag}」前的直觉信号，系统判定你属于高反差暗面人格，核心职业已锁定但暂被拦截。`;
+}
+
+function renderResult() {
+  const dims = calcDimensions(20);
+  const arch = pickArchetype(dims);
+  const fileNo = makeArchiveCode();
+
+  const q1Obj = answers[1]?.tag || "指针停在 3:17 的黄铜怀表";
+  const q14Key = answers[14]?.tag || "齿痕精密的雕花银匙";
+  const q15Pawn = answers[15]?.tag || "毫无保留去信任他人的冲动";
+  const q20Egg = answers[20]?.egg || "把这张长图存进私密相册吧。难得有一次，你不用费力解释，也能被彻底认出来。";
+
+  // Weave personalized Q1 / Q14 / Q15 echoes naturally into text
+  const personalizedContrast = `${arch.contrast} 这也是为什么推开旧门时，你的目光会本能停在「${q1Obj}」上——那是你骨子里最熟悉的安全锚点。`;
+  const personalizedIntimacy = `你甚至在潜意识里动过典当掉${q15Pawn}的念头。${arch.intimacy} 就像你在梦里攥紧的那把「${q14Key}」，你总把最后一把门锁握在自己手里。`;
+
+  currentReport = {
+    fileNo, dims, arch,
+    contrast: personalizedContrast,
+    intimacy: personalizedIntimacy,
+    egg: q20Egg
+  };
+
+  document.getElementById("resNo").textContent = `ARCHIVE ${fileNo}`;
+  document.getElementById("resRarity").textContent = `全网稀有度 前 ${arch.rarity}`;
+  document.getElementById("resProf").textContent = arch.name;
+  document.getElementById("resCodename").textContent = `隐藏人格代号 · 「${arch.codename}」`;
+
+  const dimData = [
+    ["理智防线", dims.control],
+    ["伪装指数", dims.persona],
+    ["执念浓度", dims.obsession],
+    ["暗面洞察", dims.insight]
+  ];
+  document.getElementById("dimGrid").innerHTML = dimData.map(([name, val]) => `
+    <div class="dim-item">
+      <div class="dim-top"><span>${name}</span><strong>${val}%</strong></div>
+      <div class="dim-bar"><div class="dim-bar-fill" style="width:${val}%"></div></div>
+    </div>
+  `).join("");
+
+  document.getElementById("resContrast").textContent = personalizedContrast;
+  document.getElementById("resAftereffects").innerHTML = arch.aftereffects
+    .map((txt, i) => `<li><strong>0${i+1}.</strong> ${txt}</li>`).join("");
+  document.getElementById("resIntimacy").textContent = personalizedIntimacy;
+  document.getElementById("resTalent").innerHTML = `<strong>隐藏天赋：</strong>${arch.talent}`;
+  document.getElementById("resAdvice").innerHTML = `<strong>止损忠告：</strong>${arch.advice}`;
+  document.getElementById("resVerdict").textContent = arch.verdict;
+  document.getElementById("resBonds").innerHTML = `
+    <div class="bond-card">
+      <div class="b-label">唯一能看穿你面具的灵魂搭子</div>
+      <div class="b-name">【${arch.soulmate[0]}】</div>
+      <div class="b-desc">${arch.soulmate[1]}</div>
+    </div>
+    <div class="bond-card rival">
+      <div class="b-label">见面必互相试探的宿敌职业</div>
+      <div class="b-name">【${arch.rival[0]}】</div>
+      <div class="b-desc">${arch.rival[1]}</div>
+    </div>
+  `;
+  document.getElementById("resEgg").textContent = q20Egg;
+}
+
+/* ============================================================
+   5. HD CANVAS LONG-POSTER GENERATOR (1080 x 2020)
+   ============================================================ */
+function wrapCanvasLines(ctx, text, maxW) {
+  const lines = [];
+  let cur = "";
+  for (const ch of text) {
+    if (ctx.measureText(cur + ch).width > maxW) {
+      lines.push(cur);
+      cur = ch;
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function generatePoster() {
+  if (!currentReport) return;
+  SoundEngine.play("wax");
+  const { fileNo, dims, arch, contrast, intimacy, egg } = currentReport;
+  const cv = document.getElementById("posterCanvas");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+
+  // Background gradient
+  const grad = ctx.createRadialGradient(W*0.5, H*0.2, 60, W*0.5, H*0.4, H*0.85);
+  grad.addColorStop(0, "#241D16");
+  grad.addColorStop(1, "#0E0D0B");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer & Inner Brass Frame
+  ctx.strokeStyle = "#C4A265";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.strokeStyle = "rgba(196,162,101,0.32)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(54, 54, W - 108, H - 108);
+
+  // Header metadata
+  ctx.fillStyle = "#C4A265";
+  ctx.font = "bold 24px monospace";
+  ctx.fillText(`ARCHIVE ${fileNo}  //  第 049 号灵魂异常档案`, 86, 114);
+
+  // Rarity Pill
+  ctx.fillStyle = "#8E1F21";
+  ctx.fillRect(720, 82, 274, 48);
+  ctx.strokeStyle = "#C4A265";
+  ctx.strokeRect(720, 82, 274, 48);
+  ctx.fillStyle = "#F5E9D6";
+  ctx.font = "bold 23px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(`全网稀有度 前 ${arch.rarity}`, 857, 114);
+  ctx.textAlign = "left";
+
+  // Divider
+  ctx.strokeStyle = "rgba(196,162,101,0.35)";
+  ctx.beginPath(); ctx.moveTo(86, 152); ctx.lineTo(W - 86, 152); ctx.stroke();
+
+  // Main Profession Title
+  ctx.fillStyle = "#F4EAD8";
+  ctx.font = "bold 62px 'Noto Serif SC', 'Songti SC', Georgia, serif";
+  const profLines = wrapCanvasLines(ctx, arch.name, 730);
+  let y = 236;
+  profLines.forEach(ln => { ctx.fillText(ln, 86, y); y += 76; });
+
+  ctx.fillStyle = "#C4A265";
+  ctx.font = "bold 28px 'Noto Serif SC', serif";
+  ctx.fillText(`隐藏人格代号 · 「${arch.codename}」`, 86, y + 6);
+
+  // Drawn Wax Seal top-right
+  const sx = 900, sy = 250;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(sx, sy, 68, 0, Math.PI * 2);
+  ctx.fillStyle = "#962022";
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = "#D4A872";
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(sx, sy, 54, 0, Math.PI * 2);
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = "#F3E1C6";
+  ctx.textAlign = "center";
+  ctx.font = "bold 34px Georgia, serif";
+  ctx.fillText("049", sx, sy + 6);
+  ctx.font = "bold 14px monospace";
+  ctx.fillText("VERIFIED", sx, sy + 30);
+  ctx.restore();
+  ctx.textAlign = "left";
+
+  // 4-Dim Box
+  y += 42;
+  ctx.fillStyle = "rgba(255,255,255,0.04)";
+  ctx.fillRect(86, y, W - 172, 168);
+  ctx.strokeStyle = "rgba(196,162,101,0.35)";
+  ctx.strokeRect(86, y, W - 172, 168);
+
+  const dimsArr = [
+    ["理智防线", dims.control], ["伪装指数", dims.persona],
+    ["执念浓度", dims.obsession], ["暗面洞察", dims.insight]
+  ];
+  dimsArr.forEach(([label, val], idx) => {
+    const col = idx % 2, row = Math.floor(idx / 2);
+    const bx = 118 + col * 435;
+    const by = y + 44 + row * 74;
+    ctx.fillStyle = "#D8CEBC";
+    ctx.font = "24px sans-serif";
+    ctx.fillText(label, bx, by);
+    ctx.fillStyle = "#C4A265";
+    ctx.font = "bold 24px monospace";
+    ctx.fillText(`${val}%`, bx + 325, by);
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    ctx.fillRect(bx, by + 14, 385, 10);
+    ctx.fillStyle = "#A82A2C";
+    ctx.fillRect(bx, by + 14, 385 * (val / 100), 10);
+  });
+
+  y += 218;
+
+  // Section 1: Contrast
+  ctx.fillStyle = "#C4A265";
+  ctx.font = "bold 28px 'Noto Serif SC', serif";
+  ctx.fillText("■ 表层与暗面反差", 86, y);
+  y += 42;
+  ctx.fillStyle = "#E4DACA";
+  ctx.font = "25px 'Noto Serif SC', serif";
+  wrapCanvasLines(ctx, contrast, W - 172).slice(0, 5).forEach(ln => {
+    ctx.fillText(ln, 86, y); y += 38;
+  });
+
+  y += 22;
+  // Section 2: Top 3 Aftereffects
+  ctx.fillStyle = "#C4A265";
+  ctx.font = "bold 28px 'Noto Serif SC', serif";
+  ctx.fillText("■ 今生残留的「职业后遗症」", 86, y);
+  y += 40;
+  arch.aftereffects.slice(0, 3).forEach((ae, idx) => {
+    const lines = wrapCanvasLines(ctx, `0${idx+1}. ${ae}`, W - 216);
+    const boxH = lines.length * 36 + 26;
+    ctx.fillStyle = "rgba(255,255,255,0.03)";
+    ctx.fillRect(86, y, W - 172, boxH);
+    ctx.fillStyle = "#B23032";
+    ctx.fillRect(86, y, 6, boxH);
+    ctx.fillStyle = "#E2D8C8";
+    ctx.font = "24px 'Noto Serif SC', serif";
+    let ty = y + 36;
+    lines.forEach(ln => { ctx.fillText(ln, 110, ty); ty += 36; });
+    y += boxH + 14;
+  });
+
+  y += 14;
+  // Section 3: Intimacy snippet
+  ctx.fillStyle = "#C4A265";
+  ctx.font = "bold 28px 'Noto Serif SC', serif";
+  ctx.fillText("■ 亲密关系暗门与翻脸阈值", 86, y);
+  y += 40;
+  ctx.fillStyle = "#DDD2C0";
+  ctx.font = "24px 'Noto Serif SC', serif";
+  wrapCanvasLines(ctx, intimacy, W - 172).slice(0, 4).forEach(ln => {
+    ctx.fillText(ln, 86, y); y += 36;
+  });
+
+  // Soul Verdict Banner near bottom
+  const vy = Math.max(y + 26, 1540);
+  ctx.strokeStyle = "#C4A265";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(86, vy); ctx.lineTo(W - 86, vy); ctx.stroke();
+  ctx.fillStyle = "#F5E7CE";
+  ctx.font = "bold 31px 'Noto Serif SC', serif";
+  ctx.textAlign = "center";
+  wrapCanvasLines(ctx, arch.verdict, W - 190).forEach((ln, idx) => {
+    ctx.fillText(ln, W / 2, vy + 52 + idx * 44);
+  });
+  ctx.beginPath(); ctx.moveTo(86, vy + 106); ctx.lineTo(W - 86, vy + 106); ctx.stroke();
+  ctx.textAlign = "left";
+
+  // Soulmate & Rival Boxes
+  const by2 = vy + 132;
+  ctx.fillStyle = "rgba(255,255,255,0.035)";
+  ctx.fillRect(86, by2, 438, 128);
+  ctx.strokeStyle = "rgba(196,162,101,0.5)";
+  ctx.strokeRect(86, by2, 438, 128);
+  ctx.fillStyle = "#C4A265"; ctx.font = "20px sans-serif";
+  ctx.fillText("唯一能看穿你的灵魂搭子", 108, by2 + 36);
+  ctx.fillStyle = "#F3E8D6"; ctx.font = "bold 27px 'Noto Serif SC', serif";
+  ctx.fillText(arch.soulmate[0], 108, by2 + 78);
+  ctx.fillStyle = "#A49884"; ctx.font = "19px sans-serif";
+  ctx.fillText(arch.soulmate[1].slice(0, 20), 108, by2 + 110);
+
+  ctx.fillStyle = "rgba(155,36,38,0.14)";
+  ctx.fillRect(556, by2, 438, 128);
+  ctx.strokeStyle = "rgba(193,53,56,0.55)";
+  ctx.strokeRect(556, by2, 438, 128);
+  ctx.fillStyle = "#E08486"; ctx.font = "20px sans-serif";
+  ctx.fillText("见面必互相试探的宿敌职业", 578, by2 + 36);
+  ctx.fillStyle = "#F3E8D6"; ctx.font = "bold 27px 'Noto Serif SC', serif";
+  ctx.fillText(arch.rival[0], 578, by2 + 78);
+  ctx.fillStyle = "#C0A4A4"; ctx.font = "19px sans-serif";
+  ctx.fillText(arch.rival[1].slice(0, 20), 578, by2 + 110);
+
+  // Footer
+  ctx.fillStyle = "#9A8E7A";
+  ctx.font = "21px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("第 049 号灵魂异常档案局  ·  AI心理投射趣味设定，仅供娱乐与自我探索", W / 2, H - 78);
+  ctx.textAlign = "left";
+
+  const dataUrl = cv.toDataURL("image/png");
+  document.getElementById("posterImg").src = dataUrl;
+  document.getElementById("posterDownload").href = dataUrl;
+  document.getElementById("posterModal").classList.add("show");
+}
+
+/* ============================================================
+   6. EVENT WIRING
+   ============================================================ */
+document.getElementById("soundToggle").onclick = () => {
+  const on = SoundEngine.toggle();
+  const btn = document.getElementById("soundToggle");
+  btn.textContent = on ? "暗房音效：开" : "暗房音效：静";
+  btn.classList.toggle("active", on);
+};
+
+document.getElementById("btnStart").onclick = () => {
+  SoundEngine.startBgm();
+  SoundEngine.play("wax");
+  curIdx = 0;
+  renderQuestion();
+  showScreen("scr-quiz");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  if (curIdx > 0) {
+    SoundEngine.play("paper");
+    curIdx--;
+    renderQuestion();
+  }
+};
+
+document.getElementById("btnUnlock").onclick = () => {
+  const input = document.getElementById("passcodeInput").value;
+  const errEl = document.getElementById("codeErr");
+  if (validatePasscode(input)) {
+    unlocked = true;
+    localStorage.setItem("arch049_unlocked", "1");
+    errEl.textContent = "";
+    SoundEngine.play("unlock");
+    curIdx = 10;
+    setTimeout(() => {
+      renderQuestion();
+      showScreen("scr-quiz");
+    }, 360);
+  } else {
+    SoundEngine.play("deny");
+    errEl.textContent = "密钥核验失败：请检查是否漏输字符（格式如 049-XXXX-YY）";
+  }
+};
+
+document.getElementById("btnPoster").onclick = generatePoster;
+document.getElementById("btnCloseModal").onclick = () => {
+  document.getElementById("posterModal").classList.remove("show");
+};
+document.getElementById("btnRestart").onclick = () => {
+  SoundEngine.play("paper");
+  answers = {};
+  curIdx = 0;
+  showScreen("scr-cover");
+};
+</script>
+</body>
+</html>
